@@ -93,24 +93,24 @@ async function updateAuthUI() {
         const roleBadge = userRole === 'teacher' ? '<span class="nav-role-badge">Guru</span>' : '';
 
         authContainer.innerHTML = `
-            <div class="user-dropdown-container">
-                <button id="user-menu-btn" class="user-menu-btn">
-                    <div class="nav-avatar">${firstLetter}</div>
-                    <span class="nav-username">${userName} ${roleBadge}</span>
-                    <span class="dropdown-arrow">▼</span>
-                </button>
-                <div id="user-dropdown-menu" class="user-dropdown-menu">
-                    <div class="dropdown-header">
-                        <strong>${userName}</strong>
-                        <span style="font-size: 0.8rem; color: #666;">${userEmail}</span>
-                    </div>
-                    <a href="/profile.html" class="dropdown-item">👤 My Profile</a>
-                    <a href="/leaderboard.html" class="dropdown-item mobile-only">🏆 Leaderboard</a>
-                    <div class="dropdown-divider"></div>
-                    <button id="logout-btn" class="dropdown-item logout-item">Logout</button>
-                </div>
+    <div class="user-dropdown-container">
+        <button id="user-menu-btn" class="user-menu-btn">
+            <div class="nav-avatar">${firstLetter}</div>
+            <span class="nav-username">${userName} ${roleBadge}</span>
+            <span class="dropdown-arrow">▼</span>
+        </button>
+        <div id="user-dropdown-menu" class="user-dropdown-menu">
+            <div class="dropdown-header">
+                <strong>${userName}</strong>
+                <span style="font-size: 0.8rem; color: #666;">${userEmail}</span>
             </div>
-        `;
+            <a href="/profile.html" class="dropdown-item">👤 My Profile</a>
+            <a href="/leaderboard.html" class="dropdown-item mobile-only">🏆 Leaderboard</a>
+            <div class="dropdown-divider"></div>
+            <button id="logout-btn" class="dropdown-item logout-item">Logout</button>
+        </div>
+    </div>
+`;
 
         // Event Listener untuk Dropdown
         const menuBtn = document.getElementById('user-menu-btn');
