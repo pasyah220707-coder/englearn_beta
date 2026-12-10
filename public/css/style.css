@@ -286,7 +286,7 @@ body {
 /* Card General Styling */
 .question-card, .selection-card, .result-card, .material-section,
 .leaderboard-container, .profile-header, .history-section, 
-.badges-section, .teacher-section, .classes-section, .chat-container {
+.badges-section, .teacher-section, .classes-section {
     background: var(--bg-card);
     border: 1px solid var(--border-color);
     border-radius: 12px;
@@ -814,104 +814,6 @@ tbody tr:hover { background-color: var(--hover-bg); }
 .rank-2 { color: #C0C0C0; font-weight: bold; }
 .rank-3 { color: #CD7F32; font-weight: bold; }
 
-/* --- CONVERSATION / CHAT STYLES --- */
-.chat-container { max-width: 600px; margin: 0 auto; }
-.chat-box {
-    height: 400px;
-    overflow-y: auto;
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    padding: 15px;
-    background: rgba(255, 255, 255, 0.5); 
-    margin-bottom: 15px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.message { display: flex; margin-bottom: 5px; }
-.message.user-message { justify-content: flex-end; }
-.message.ai-message { justify-content: flex-start; }
-
-.message-content {
-    max-width: 80%;
-    padding: 10px 15px;
-    border-radius: 15px;
-    font-size: 1rem;
-    line-height: 1.4;
-}
-
-.user-message .message-content {
-    background-color: var(--dark-bordeaux);
-    color: var(--ivory-mist);
-    border-bottom-right-radius: 2px;
-}
-
-.ai-message .message-content {
-    background-color: #fff;
-    color: var(--text-main);
-    border: 1px solid var(--border-color);
-    border-bottom-left-radius: 2px;
-}
-
-.chat-controls { display: flex; gap: 10px; align-items: center; }
-
-.mic-btn {
-    background: var(--bg-card);
-    border: 2px solid var(--dark-bordeaux);
-    color: var(--dark-bordeaux);
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    font-size: 1.5rem;
-    cursor: pointer;
-    transition: all 0.2s;
-}
-
-.mic-btn:hover { background: var(--hover-bg); }
-.mic-btn.recording {
-    background: #dc3545;
-    color: white;
-    border-color: #dc3545;
-    animation: pulse 1.5s infinite;
-}
-
-.input-wrapper { flex: 1; display: flex; gap: 5px; }
-
-.send-btn {
-    background: var(--dark-bordeaux);
-    color: var(--ivory-mist);
-    border: none;
-    padding: 0 20px;
-    border-radius: 5px;
-    cursor: pointer;
-    font-weight: 600;
-    transition: opacity 0.2s;
-}
-
-.send-btn:hover { opacity: 0.85; }
-
-.status-text {
-    text-align: center;
-    font-size: 0.8rem;
-    color: var(--text-muted);
-    margin-top: 10px;
-    min-height: 1.2em;
-}
-
-/* Theme Toggle Button */
-.theme-toggle-btn {
-    background: none;
-    border: none;
-    font-size: 1.2rem;
-    cursor: pointer;
-    padding: 5px 10px;
-    border-radius: 5px;
-    transition: background-color 0.2s;
-    margin-right: 10px;
-}
-
-.theme-toggle-btn:hover { background-color: var(--hover-bg); }
 
 /* --- QUIZ STREAK SYSTEM --- */
 #streak-display {

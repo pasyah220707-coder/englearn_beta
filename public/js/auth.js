@@ -89,11 +89,6 @@ async function updateAuthUI() {
         const userName = session.user.user_metadata.username || userEmail;
         const userRole = session.user.user_metadata.role; // Ambil role
         const firstLetter = userName.charAt(0).toUpperCase();
-        
-        // Cek tema saat ini untuk icon awal
-        const isDark = document.body.getAttribute('data-theme') === 'dark';
-        const themeIcon = isDark ? '☀️' : '🌙';
-        const themeText = isDark ? 'Light Mode' : 'Dark Mode';
 
         const roleBadge = userRole === 'teacher' ? '<span class="nav-role-badge">Guru</span>' : '';
 
@@ -110,12 +105,7 @@ async function updateAuthUI() {
                         <span style="font-size: 0.8rem; color: #666;">${userEmail}</span>
                     </div>
                     <a href="/profile.html" class="dropdown-item">👤 My Profile</a>
-                    <a href="/conversation.html" class="dropdown-item">🗣️ AI Conversation</a>
                     <a href="/leaderboard.html" class="dropdown-item mobile-only">🏆 Leaderboard</a>
-                    <!-- Tombol Tema di dalam Dropdown -->
-                    <button id="theme-toggle-dropdown" class="dropdown-item">
-                        <span class="theme-icon-span">${themeIcon}</span> <span class="theme-text-span">${themeText}</span>
-                    </button>
                     <div class="dropdown-divider"></div>
                     <button id="logout-btn" class="dropdown-item logout-item">Logout</button>
                 </div>
@@ -131,12 +121,6 @@ async function updateAuthUI() {
             dropdownMenu.classList.toggle('show');
         });
 
-        // Event Listener untuk Tombol Tema di Dropdown
-        document.getElementById('theme-toggle-dropdown').addEventListener('click', (e) => {
-            e.stopPropagation(); // Agar menu tidak langsung tertutup (opsional)
-            if (window.toggleTheme) window.toggleTheme();
-        });
-
         // Tutup dropdown jika klik di luar
         document.addEventListener('click', (e) => {
             if (!menuBtn.contains(e.target) && !dropdownMenu.contains(e.target)) {
@@ -150,20 +134,10 @@ async function updateAuthUI() {
         });
     } else {
         // Jika user belum login
-        const isDark = document.body.getAttribute('data-theme') === 'dark';
-        const themeIcon = isDark ? '☀️' : '🌙';
-        
         authContainer.innerHTML = `
-            <button id="theme-toggle-nav" class="theme-toggle-btn" style="margin-right: 10px;">
-                <span class="theme-icon-span">${themeIcon}</span>
-            </button>
             <a href="/login.html" class="auth-btn">Login</a>
             <a href="/register.html" class="auth-btn" style="background: #4CAF50;">Register</a>
         `;
-        
-        document.getElementById('theme-toggle-nav').addEventListener('click', () => {
-            if (window.toggleTheme) window.toggleTheme();
-        });
     }
 }
 
