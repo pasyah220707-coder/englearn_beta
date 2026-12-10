@@ -197,4 +197,15 @@ const quizzes = {
     }
 };
 
+
+
+const { getQuizExplanation } = require('../../public/js/quiz-explanations');
+Object.entries(quizzes).forEach(([topicId, quiz]) => {
+    quiz.questions.forEach(q => {
+        if (!q.explanation) {
+            q.explanation = getQuizExplanation(topicId, q.id);
+        }
+    });
+});
+
 module.exports = quizzes;

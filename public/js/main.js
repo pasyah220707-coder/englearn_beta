@@ -359,6 +359,9 @@ async function finishQuiz() {
     const quiz = QUIZ_DATA[quizTopicId];
     const results = userAnswers.map(ua => {
         const q = quiz.questions.find(q => q.id === ua.questionId);
+        const explanation = (typeof window.getQuizExplanation === 'function')
+            ? window.getQuizExplanation(quizTopicId, q.id)
+            : (q.explanation || '');
         return {
             questionId: q.id,
             text: q.text,
@@ -366,7 +369,8 @@ async function finishQuiz() {
             correctAnswer: q.correctAnswer,
             isCorrect: ua.isCorrect,
             options: q.options,
-            pointsEarned: ua.pointsEarned
+            pointsEarned: ua.pointsEarned,
+            explanation: explanation
         };
     });
 
@@ -392,6 +396,7 @@ async function finishQuiz() {
 
     // Simpan ke sessionStorage untuk halaman results
     const finalResult = {
+        topicId: quizTopicId,
         results: results,
         title: quiz.title,
         score: totalScore,

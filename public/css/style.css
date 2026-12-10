@@ -525,6 +525,21 @@ tbody tr:hover { background-color: var(--hover-bg); }
 
 .correct-answer-text { margin-top: 10px; font-weight: bold; color: var(--correct-color); }
 
+.explanation-box {
+    margin-top: 12px;
+    padding: 12px 15px;
+    background-color: var(--formula-bg);
+    border-left: 4px solid var(--dark-bordeaux);
+    border-radius: 8px;
+    color: var(--text-main);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.explanation-box strong {
+    color: var(--dark-bordeaux);
+}
+
 .back-to-topics-btn {
     display: block;
     width: fit-content;

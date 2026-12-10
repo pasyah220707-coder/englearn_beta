@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     sessionStorage.removeItem('quizResult');
 
-    const { score, correctCount, totalQuestions, results, title } = JSON.parse(resultData);
+    const { topicId, score, correctCount, totalQuestions, results, title } = JSON.parse(resultData);
 
     quizTitleElement.textContent = `Results: ${title}`;
     resultsContainer.innerHTML = '';
@@ -51,6 +51,24 @@ document.addEventListener('DOMContentLoaded', () => {
             ${!result.isCorrect ? `<p class="correct-answer-text"><strong>Correct Answer:</strong> ${result.correctAnswer}</p>` : ''}
             ${pointsInfo}
         `;
+
+        const explanationText = result.explanation
+            || (typeof window.getQuizExplanation === 'function' ? window.getQuizExplanation(topicId, result.questionId) : '');
+
+        if (explanationText) {
+            const explanationBox = document.createElement('div');
+            explanationBox.className = 'explanation-box';
+
+            const label = document.createElement('strong');
+            label.textContent = '💡 Pembahasan: ';
+
+            const textSpan = document.createElement('span');
+            textSpan.textContent = explanationText;
+
+            explanationBox.appendChild(label);
+            explanationBox.appendChild(textSpan);
+            card.appendChild(explanationBox);
+        }
 
         resultsContainer.appendChild(card);
     });
